@@ -27,7 +27,10 @@ CONTENT_W = PAGE_W - 2 * MARGIN
 
 # ---------------------------------------------------------------- font
 
-_FONT_DIRS = ["/system/fonts", "/usr/share/fonts/truetype/noto", "/usr/share/fonts"]
+# font dibundel di assets/fonts supaya hasil di Streamlit Cloud sama dengan lokal
+_HERE = os.path.dirname(os.path.abspath(__file__))
+_FONT_DIRS = [os.path.join(_HERE, "assets", "fonts"),
+              "/system/fonts", "/usr/share/fonts/truetype/noto", "/usr/share/fonts"]
 
 
 def _find(name):
