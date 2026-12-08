@@ -1,0 +1,2 @@
+streamlit==1.68.0
+streamlit-shadcn-ui==1.6.0
