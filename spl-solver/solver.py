@@ -2,7 +2,11 @@
 import re
 from fractions import Fraction
 
-VARS = "xyz"
+def names(n):
+    """Nama variabel: x, y (2), x, y, z (3), w, x, y, z (4)."""
+    return "wxyz" if n == 4 else "xyz"[:n]
+
+
 NUMBER = re.compile(r"[+-]?(\d+/\d+|\d+(\.\d*)?|\.\d+)")
 
 
@@ -23,6 +27,11 @@ def fmt(q):
     return str(q).replace("-", "−")
 
 
+def coef(q):
+    """Koefisien di depan R_i: 1 -> '', -1 -> '−', 2 -> '2', 2/3 -> '2/3' (ditampilkan sebagai pecahan)."""
+    return "" if q == 1 else "−" if q == -1 else fmt(q)
+
+
 def gauss_jordan(augmented):
     """Kembalikan (rref, kolom_pivot, langkah). Input tidak diubah."""
     m = [[Fraction(v) for v in row] for row in augmented]
@@ -38,17 +47,17 @@ def gauss_jordan(augmented):
             break
         p = next((i for i in range(r, rows) if m[i][c]), None)
         if p is None:
-            log(f"Kolom {VARS[c]} tidak punya pivot tak nol (mulai baris {r+1} ke bawah), "
+            log(f"Kolom {names(nvar)[c]} tidak punya pivot tak nol (mulai baris {r+1} ke bawah), "
                 "jadi tidak bisa ditukar. Lanjut ke kolom berikutnya.", "")
             continue
         if p != r:
             m[r], m[p] = m[p], m[r]
             log(f"Pivot bernilai nol: tukar baris {r+1} dengan baris {p+1}",
-                f"B{r+1} ↔ B{p+1}", r, (r, c))
+                f"R{r+1} ↔ R{p+1}", r, (r, c))
         if m[r][c] != 1:
             d = m[r][c]
             m[r] = [v / d for v in m[r]]
-            log(f"Baris {r+1} dibagi {fmt(d)}", f"B{r+1} → B{r+1} ÷ ({fmt(d)})", r, (r, c))
+            log(f"Baris {r+1} dibagi {fmt(d)}", f"R{r+1} → {coef(1 / d)}R{r+1}", r, (r, c))
         for i in range(rows):
             k = m[i][c]
             if i == r or not k:
@@ -56,7 +65,7 @@ def gauss_jordan(augmented):
             m[i] = [a - k * b for a, b in zip(m[i], m[r])]
             verb, sign = ("dikurangi", "−") if k > 0 else ("ditambah", "+")
             log(f"Baris {i+1} {verb} {fmt(abs(k))} kali baris {r+1}",
-                f"B{i+1} → B{i+1} {sign} {fmt(abs(k))}·B{r+1}", i, (r, c))
+                f"R{i+1} → R{i+1} {sign} {coef(abs(k))}R{r+1}", i, (r, c))
         pivots.append(c)
         r += 1
     return m, pivots, steps
@@ -85,7 +94,7 @@ def solve(augmented):
         if not any(row[:n]) and row[n]:
             return {**result, "kind": "none", "bad_row": i}
     free = [c for c in range(n) if c not in pivots]
-    params = ["r", "s", "t"][3 - len(free):]
+    params = ["q", "r", "s", "t"][4 - len(free):]
     sol = [[Fraction(0)] * (len(free) + 1) for _ in range(n)]
     for k, c in enumerate(free):
         sol[c][k + 1] = Fraction(1)
@@ -103,14 +112,17 @@ def verify(augmented, result):
                for k in range(len(result["params"]) + 1)]
         text = " + ".join(f"({fmt(a)})({expr(v, result['params'])})"
                           for a, v in zip(coef, result["solution"]))
+        shown = [(a, v) for a, v in zip(coef, result["solution"]) if a]
         checks.append(dict(sub=text, lhs=expr(lhs, result["params"]), rhs=fmt(rhs),
-                           ok=lhs[0] == rhs and not any(lhs[1:])))
+                           ok=lhs[0] == rhs and not any(lhs[1:]), eq=equation([*coef, rhs]),
+                           items=[(fmt(a), expr(v, result["params"])) for a, v in shown],
+                           terms=[expr([a * c for c in v], result["params"]) for a, v in shown]))
     return checks
 
 
 def equation(row):
     *coef, rhs = row
-    terms = [(a, VARS[i]) for i, a in enumerate(coef) if a]
+    terms = [(a, names(len(coef))[i]) for i, a in enumerate(coef) if a]
     out = ""
     for a, v in terms:
         body = v if abs(a) == 1 else f"{fmt(abs(a))}{'·' if a.denominator > 1 else ''}{v}"

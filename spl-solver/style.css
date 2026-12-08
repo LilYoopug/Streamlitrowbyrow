@@ -1,0 +1,122 @@
+/* ===== Token: warna, jarak, radius ===== */
+:root{
+--ink:#14213d;--text:#0f172a;--muted:#64748b;--line:#e2e8f0;--soft:#f8fafc;--page:#f4f6fb;--card:#fff;
+--ok:#166534;--ok-bg:#f0fdf4;--ok-line:#bbf7d0;
+--info:#1e40af;--info-bg:#eff6ff;--info-line:#bfdbfe;
+--bad:#991b1b;--bad-bg:#fef2f2;--bad-line:#fecaca;
+--pivot:#fde68a;--changed:#dbeafe;
+--s1:.5rem;--s2:.75rem;--s3:1rem;--s4:1.5rem;
+--r:1rem;--r-sm:.6rem;
+--shadow:0 1px 2px rgba(15,23,42,.05),0 8px 24px -18px rgba(15,23,42,.22);
+--math:"STIX Two Text","Cambria Math","Latin Modern Math","Times New Roman",Georgia,serif}
+
+/* ===== Halaman ===== */
+.stApp{background:var(--page)}
+header[data-testid="stHeader"]{background:transparent}
+.stAppDeployButton,[data-testid="stAppDeployButton"]{display:none}
+.block-container{max-width:780px;padding-top:3.5rem;padding-bottom:4rem}
+[data-testid="stMain"] [data-testid="stVerticalBlock"]{gap:var(--s3)}
+h1{letter-spacing:-.02em;text-wrap:balance}
+.st-key-grid [data-testid="stHorizontalBlock"]{flex-wrap:nowrap;gap:var(--s1)}
+.st-key-grid [data-testid="stColumn"]{min-width:0;flex:1 1 0}
+
+/* ===== Ikon dan pecahan ===== */
+.ic{display:inline-block;width:1.1em;height:1.1em;flex:none;background:currentColor;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-size:contain;mask-size:contain}
+.frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 .14em;font-size:.92em;line-height:1.2}
+.frac>.n{padding:0 .22em;border-bottom:.09em solid currentColor}
+.frac>.d{padding:0 .22em}
+i{font-family:var(--math)}
+
+/* ===== Judul ===== */
+.hero{margin:0 0 var(--s1)}
+.hero h1{margin:0 0 .4rem;padding:0;font-size:2.1rem;line-height:1.15;font-weight:700;color:var(--ink)}
+.hero p{max-width:36rem;margin:0;font-size:.97rem;line-height:1.55;color:var(--muted)}
+
+/* ===== Kartu (satu gaya untuk semua) ===== */
+.st-key-panel,.sysbox,.res,.ob,.vcard,.vsum{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow)}
+.st-key-panel{padding:var(--s3) var(--s4) var(--s2)}
+.sysbox{padding:var(--s3) var(--s4)}
+.sec,.sysbox-h{display:flex;flex-wrap:wrap;align-items:center;gap:.2rem var(--s2);font-size:.95rem;font-weight:600;color:var(--ink)}
+.sec{margin:0 0 var(--s1)}
+.sec-hint{margin-left:auto;font-size:.8rem;font-weight:400;color:var(--muted)}
+.sysbox-h{flex-wrap:nowrap;gap:var(--s1);margin-bottom:var(--s1)}
+.sysbox-h .ic{width:1rem;height:1rem;color:var(--muted)}
+.st-key-panel .lbl{margin:0 0 -.7rem;font-size:.875rem;font-weight:500;color:#31333f}
+.st-key-panel [data-testid="stCaptionContainer"]{margin-top:0}
+.st-key-grid{padding:var(--s2) var(--s2) var(--s1);border-radius:var(--r-sm);background:var(--soft);border:1px dashed #cbd5e1}
+
+/* ===== Sistem persamaan dan hasil ===== */
+.sys{display:inline-block;margin:0;padding:.2rem 0 .2rem var(--s3);border-left:2px solid var(--ink);border-radius:var(--s2) 0 0 var(--s2);font-family:var(--math);font-size:1.25rem;line-height:1.9;color:var(--text);font-variant-numeric:tabular-nums}
+.res{padding:var(--s3) var(--s4)}
+.res.ok{background:var(--ok-bg);border-color:var(--ok-line);color:var(--ok)}
+.res.many{background:var(--info-bg);border-color:var(--info-line);color:var(--info)}
+.res.bad{background:var(--bad-bg);border-color:var(--bad-line);color:var(--bad)}
+.res-h{display:flex;gap:var(--s1);align-items:center;margin-bottom:.2rem;font-size:.95rem;font-weight:600}
+.res-h .ic{width:1.2rem;height:1.2rem}
+.sol{font-family:var(--math);font-size:1.6rem;line-height:1.75;color:var(--ink);font-variant-numeric:tabular-nums}
+.res-note{margin:.2rem 0 0;font-size:.88rem;color:var(--muted)}
+
+/* ===== Matriks ===== */
+.wrap{overflow-x:auto;padding:.15rem 0 .25rem}
+.mx{border-collapse:collapse;margin:0 auto;font-family:var(--math);font-size:1.2rem;font-variant-numeric:tabular-nums;color:var(--text)}
+.mx th{border:0!important;background:none!important;padding:0 var(--s2) 0 0!important;text-align:right;font:500 .95rem/1 var(--math);color:#94a3b8}
+.mx td{border:0!important;padding:.4rem 1rem;text-align:center;min-width:3.4rem;white-space:nowrap}
+.mx td:nth-child(2){border-left:2px solid var(--ink)!important}
+.mx td:last-child{border-left:2px solid var(--ink)!important;border-right:2px solid var(--ink)!important}
+.mx tr.changed td{background:var(--changed)}
+.mx tr.changed th{color:var(--info)}
+.mx td.pivot{background:var(--pivot)!important;font-weight:700}
+.legend{display:flex;flex-wrap:wrap;gap:.4rem var(--s4);margin:0;font-size:.85rem;color:var(--muted)}
+.sw{display:inline-block;width:.85rem;height:.85rem;margin-right:.45rem;border-radius:.2rem;vertical-align:-.12rem}
+.sw.pv{background:var(--pivot)}
+.sw.ch{background:var(--changed)}
+
+/* ===== Kartu langkah OBE ===== */
+.ob{padding:var(--s3) var(--s4)}
+.ob.final{background:var(--ok-bg);border-color:var(--ok-line)}
+.ob-h{display:flex;flex-wrap:wrap;gap:.45rem var(--s2);align-items:center;margin-bottom:var(--s2)}
+.ob-n{display:grid;place-items:center;flex:none;width:1.7rem;height:1.7rem;border-radius:50%;background:var(--ink);color:#fff;font-size:.85rem;font-weight:600}
+.ob-n.ok{background:var(--ok)}
+.ob-n .ic{width:1rem;height:1rem;color:#fff}
+.ob-t{flex:1 1 12rem;margin:0;color:var(--text)}
+.ob-sub{display:block;font-size:.85rem;font-weight:400;color:var(--muted)}
+.ob-op{display:inline-block;padding:.25rem var(--s2);border:1px solid var(--line);border-radius:.5rem;background:var(--soft);font-family:var(--math);font-size:1.05rem;color:var(--ink);white-space:nowrap}
+sub{font-size:.72em;line-height:0;vertical-align:-.25em}
+
+/* ===== Verifikasi ===== */
+.vsum{display:flex;gap:var(--s2);align-items:flex-start;padding:var(--s3) var(--s4)}
+.vsum .ic{width:1.3rem;height:1.3rem;margin-top:.1rem}
+.vsum b{display:block;font-weight:600}
+.vsum span{font-size:.9rem}
+.vsum.ok{background:var(--ok-bg);border-color:var(--ok-line);color:var(--ok)}
+.vsum.bad{background:var(--bad-bg);border-color:var(--bad-line);color:var(--bad)}
+.vcard{overflow:hidden;font-variant-numeric:tabular-nums}
+.vhead{display:flex;justify-content:space-between;align-items:center;padding:var(--s2) var(--s4);background:var(--soft);border-bottom:1px solid var(--line)}
+.vt{font-weight:600;color:var(--ink)}
+.vbadge{display:inline-flex;gap:.3rem;align-items:center;border:1px solid;border-radius:999px;padding:.12rem .65rem .12rem .45rem;font-size:.8rem;font-weight:600}
+.vbadge.ok{background:var(--ok-bg);border-color:var(--ok-line);color:var(--ok)}
+.vbadge.bad{background:var(--bad-bg);border-color:var(--bad-line);color:var(--bad)}
+.vrow{display:grid;grid-template-columns:8.5rem 1fr;gap:var(--s2);align-items:center;padding:var(--s2) var(--s4);border-bottom:1px solid #f1f5f9}
+.vlabel{color:var(--muted);font-size:.85rem}
+.vval{overflow-x:auto;white-space:nowrap;padding:.15rem 0;font-family:var(--math);font-size:1.15rem;color:var(--text)}
+.vres{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:var(--s2);padding:var(--s3) var(--s4);text-align:center}
+.vcard.ok .vres{background:var(--ok-bg)}
+.vcard.bad .vres{background:var(--bad-bg)}
+.vres small{display:block;color:var(--muted);font-size:.78rem;margin-bottom:.1rem}
+.vres b{font-family:var(--math);font-size:1.4rem;font-weight:600;color:var(--ink)}
+.vop{font-size:1.4rem;font-weight:600;color:var(--muted)}
+.vcard.ok .vop{color:var(--ok)}
+.vcard.bad .vop{color:var(--bad)}
+
+/* kartu verifikasi ada dalam satu blok HTML, jadi jaraknya diatur di sini */
+.vsum,.vcard{margin:0 0 var(--s3)}
+.vsum:last-child,.vcard:last-child{margin-bottom:0}
+
+/* ===== Ponsel ===== */
+@media(max-width:640px){
+.st-key-grid [data-testid="stColumn"]:last-child{flex:1.9 1 0}
+.sec-hint{flex-basis:100%;margin-left:0}
+.hero h1{font-size:1.75rem}
+.st-key-panel,.sysbox,.res,.ob,.vsum{padding-left:var(--s3);padding-right:var(--s3)}
+.vhead,.vrow,.vres{padding-left:var(--s3);padding-right:var(--s3)}}
+@media(max-width:480px){.vrow{grid-template-columns:1fr;gap:.1rem}.sol{font-size:1.45rem}.mx td{padding:.35rem .7rem;min-width:2.6rem}}
