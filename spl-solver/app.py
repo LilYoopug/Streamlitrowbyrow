@@ -182,20 +182,19 @@ with st.container(key="panel"):
                                         max_length=20, key=f"c{m}-{n}-{name}-{i}-{j}-{nonce}"))
             raw.append(row)
 
-    action_l, action_r = st.columns([1, 1], vertical_alignment="center")
-    with action_l:
-        if ui.button("Reset input", variant="outline", size="lg", key="reset_btn", width="stretch"):
-            st.session_state["reset_nonce"] = st.session_state.get("reset_nonce", 0) + 1
-            st.session_state.pop("last_result", None)
-            st.rerun()
-    with action_r:
-        st.html('<div class="input-tips" aria-label="Format angka yang diterima">'
-                '<span class="tips-group"><span class="kbd">3</span> bulat</span>'
-                '<span class="tips-group"><span class="kbd">-2</span> negatif</span>'
-                '<span class="tips-group"><span class="kbd">0,5</span> desimal</span>'
-                '<span class="tips-group"><span class="kbd">1/2</span> pecahan</span>'
-                '<span class="tips-note">Kosong = 0.</span>'
-                '</div>')
+    # Tombol mengisi lebar panel; format input tampil di baris terpisah di bawahnya.
+    if ui.button("Reset input", variant="outline", size="lg", key="reset_btn", width="stretch"):
+        st.session_state["reset_nonce"] = st.session_state.get("reset_nonce", 0) + 1
+        st.session_state.pop("last_result", None)
+        st.rerun()
+
+    st.html('<div class="input-tips" aria-label="Format angka yang diterima">'
+            '<span class="tips-group"><span class="kbd">3</span> bulat</span>'
+            '<span class="tips-group"><span class="kbd">-2</span> negatif</span>'
+            '<span class="tips-group"><span class="kbd">0,5</span> desimal</span>'
+            '<span class="tips-group"><span class="kbd">1/2</span> pecahan</span>'
+            '<span class="tips-note">Kosong = 0.</span>'
+            '</div>')
 
     # Keterangan simbol diletakkan di bawah tombol Reset input.
     st.html(input_symbols_html(vnames, m))
