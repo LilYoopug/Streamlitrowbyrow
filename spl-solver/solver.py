@@ -38,9 +38,9 @@ def gauss_jordan(augmented):
     rows, nvar = len(m), len(m[0]) - 1
     steps, pivots, r = [], [], 0
 
-    def log(text, notation, changed=None, pivot=None):
-        steps.append(dict(text=text, notation=notation, changed=changed, pivot=pivot,
-                          matrix=[row[:] for row in m]))
+    def log(text, notation, changed=None, pivot=None, note=False, calc=None):
+        steps.append(dict(text=text, notation=notation, changed=changed, pivot=pivot, note=note,
+                          calc=calc, matrix=[row[:] for row in m]))
 
     for c in range(nvar):
         if r == rows:
@@ -48,24 +48,32 @@ def gauss_jordan(augmented):
         p = next((i for i in range(r, rows) if m[i][c]), None)
         if p is None:
             log(f"Kolom {names(nvar)[c]} tidak punya pivot tak nol (mulai baris {r+1} ke bawah), "
-                "jadi tidak bisa ditukar. Lanjut ke kolom berikutnya.", "")
+                "jadi tidak bisa ditukar. Lanjut ke kolom berikutnya.", "", note=True)
             continue
         if p != r:
+            before_r, before_p = m[r][:], m[p][:]
             m[r], m[p] = m[p], m[r]
             log(f"Pivot bernilai nol: tukar baris {r+1} dengan baris {p+1}",
-                f"R{r+1} ↔ R{p+1}", r, (r, c))
+                f"R{r+1} ↔ R{p+1}", r, (r, c),
+                calc=dict(kind="swap", row=r, other=p,
+                  before=before_r, before_other=before_p, after=m[r][:]))
         if m[r][c] != 1:
             d = m[r][c]
+            before = m[r][:]
             m[r] = [v / d for v in m[r]]
-            log(f"Baris {r+1} dibagi {fmt(d)}", f"R{r+1} → {coef(1 / d)}R{r+1}", r, (r, c))
+            log(f"Baris {r+1} dikali {fmt(1 / d)}", f"R{r+1} → {coef(1 / d)}R{r+1}", r, (r, c),
+                calc=dict(kind="scale", row=r, factor=d, before=before, after=m[r][:]))
         for i in range(rows):
             k = m[i][c]
             if i == r or not k:
                 continue
+            before_i, pivot_row = m[i][:], m[r][:]
             m[i] = [a - k * b for a, b in zip(m[i], m[r])]
             verb, sign = ("dikurangi", "−") if k > 0 else ("ditambah", "+")
             log(f"Baris {i+1} {verb} {fmt(abs(k))} kali baris {r+1}",
-                f"R{i+1} → R{i+1} {sign} {coef(abs(k))}R{r+1}", i, (r, c))
+                f"R{i+1} → R{i+1} {sign} {coef(abs(k))}R{r+1}", i, (r, c),
+                calc=dict(kind="combine", row=i, source=r, multiplier=k,
+                          before=before_i, source_before=pivot_row, after=m[i][:]))
         pivots.append(c)
         r += 1
     return m, pivots, steps
@@ -115,6 +123,7 @@ def verify(augmented, result):
         shown = [(a, v) for a, v in zip(coef, result["solution"]) if a]
         checks.append(dict(sub=text, lhs=expr(lhs, result["params"]), rhs=fmt(rhs),
                            ok=lhs[0] == rhs and not any(lhs[1:]), eq=equation([*coef, rhs]),
+                           orig_left=[fmt(a) for a in coef], row=row,
                            items=[(fmt(a), expr(v, result["params"])) for a, v in shown],
                            terms=[expr([a * c for c in v], result["params"]) for a, v in shown]))
     return checks

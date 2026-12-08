@@ -92,8 +92,26 @@ def test_render_fraction_and_verify():
     assert "½" not in math("1/2·t") and math("1/2·t").endswith("</span>t")
     a = [[F(2), F(1), F(1)], [F(1), F(-3), F(2)]]
     html = verify_html(verify(a, solve(a)), [])
-    assert "Semua 2 persamaan terpenuhi" in html and html.count("Cocok") == 2 and "<svg" not in html and "❌" not in html
+    assert "Semua 2 baris matriks terpenuhi" in html and html.count("Cocok") == 2 and "<svg" not in html and "❌" not in html
 
 
 def test_four_variables_equation():
     assert equation([F(1), F(0), F(-1), F(2), F(3)]) == "w − y + 2z = 3"
+
+
+@pytest.mark.parametrize("a,kind,sol", [
+    ([[2, 6]], "unique", ["3"]),
+    ([[0, 5]], "none", None),
+    ([[1, 2, 4]], "many", ["4 − 2t", "t"]),
+    ([[1, 1, 1, 4], [1, -1, 2, 3]], "many", ["7/2 − 3/2·t", "1/2 + 1/2·t", "t"]),
+    ([[1, 2, 5], [3, -1, 1], [2, 1, 4]], "unique", ["1", "2"]),
+    ([[1, 1, 2], [1, -1, 0], [2, 1, 5]], "none", None),
+])
+def test_rectangular_systems(a, kind, sol):
+    assert answer(a) == (kind, sol)
+
+
+def test_step_text_dikali_fraction():
+    steps = solve([[2, 1, 1], [1, -3, 2]])["steps"]
+    assert steps[0]["text"] == "Baris 1 dikali 1/2"
+    assert "dibagi" not in steps[0]["text"]
